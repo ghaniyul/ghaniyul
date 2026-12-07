@@ -1,4 +1,4 @@
-name: Generate Galaga contribution graph
+name: Generate contribution animations
 
 on:
   schedule:
@@ -20,6 +20,17 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           games: "galaga"
           hide_month_labels: "false"
+
+      # Runs after Galaga so both sets of SVGs land in dist/. The push step
+      # below replaces the whole output branch, so every animation must be
+      # generated in this one job.
+      - name: Generate snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
 
       - name: Push SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
